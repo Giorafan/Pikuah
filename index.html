@@ -94,7 +94,7 @@ button { cursor: pointer; }
 .fld + .fld { margin-top: 12px; }
 .grid2 .fld + .fld { margin-top: 0; }
 .fld label, .lbl { font-size: 13px; font-weight: 500; color: var(--muted); }
-input[type=text], input[type=date], input[type=time], input[type=tel], input[type=search], select, textarea {
+input[type=text], input[type=date], input[type=time], input[type=tel], input[type=email], input[type=search], select, textarea {
   width: 100%; min-height: 48px; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--line);
   background: var(--surface-2); color: var(--ink); font-size: 16px; line-height: 1.4; min-width: 0;
 }
@@ -166,6 +166,12 @@ input:focus, textarea:focus, select:focus { outline: 2px solid var(--accent); ou
 .att + .att { margin-top: 10px; }
 .att .top-r { display: flex; gap: 8px; align-items: center; }
 .att .top-r input { flex: 1; }
+.sug { border: 1px solid var(--accent); border-radius: 12px; background: var(--surface); overflow: hidden; }
+.sug button { display: block; width: 100%; min-height: 52px; padding: 8px 12px; background: none; border: 0; text-align: start; color: var(--ink); }
+.sug button + button { border-top: 1px solid var(--line); }
+.sug button:hover, .sug button:focus-visible { background: var(--accent-soft); }
+.sug b, .sug span { display: block; overflow-wrap: anywhere; }
+.sug span { font-size: 13px; color: var(--muted); }
 
 /* photos */
 .photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
@@ -205,6 +211,14 @@ input:focus, textarea:focus, select:focus { outline: 2px solid var(--accent); ou
 .count span { font-size: 12px; color: var(--muted); }
 .pv { display: flex; flex-direction: column; gap: 12px; align-items: center; }
 .pv canvas { width: 100%; height: auto; display: block; background: #fff; border-radius: 4px; box-shadow: var(--shadow); border: 1px solid var(--line); }
+.pv-page { position: relative; width: 100%; }
+.pv-page canvas { display: block; }
+.pv-ph { position: absolute; padding: 0; border: 0; background: none; border-radius: 6px; cursor: pointer; }
+.pv-ph.on { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pv-bar { position: fixed; z-index: 24; left: 0; right: 0; bottom: 0; padding: 10px 16px calc(88px + env(safe-area-inset-bottom, 0px)); background: var(--surface); border-top: 1px solid var(--line); box-shadow: 0 -6px 18px rgba(23, 33, 28, .12); }
+.pv-bar > div { max-width: 640px; margin: 0 auto; }
+.pv-bar .row { margin-bottom: 8px; }
+.pv-bar b { flex: 1; }
 .pv-note { color: var(--muted); font-size: 13px; text-align: center; padding: 18px 0; }
 .logo-prev { max-height: 64px; max-width: 200px; display: block; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 6px; }
 
@@ -212,13 +226,20 @@ input:focus, textarea:focus, select:focus { outline: 2px solid var(--accent); ou
 .sk { position: fixed; inset: 0; z-index: 80; background: #0E1411; color: #fff; display: flex; flex-direction: column; direction: rtl;
   padding: env(safe-area-inset-top, 0px) max(0px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(0px, env(safe-area-inset-left, 0px)); }
 .sk-top { display: flex; align-items: center; gap: 8px; padding: 8px 12px; }
-.sk-top span { flex: 1; text-align: center; font-weight: 700; }
+.sk-top .sk-acts { flex: 1; display: flex; gap: 6px; justify-content: center; }
+.sk-tool:disabled { opacity: .4; }
+#sk-del.on { background: #E5322D; border-color: #E5322D; }
+.sk-row .sk-tool { flex: 0 1 42px; min-width: 0; padding: 0; }
+.sk-cropbar { display: flex; gap: 8px; align-items: center; padding: 8px 12px; font-size: 14px; }
+.sk-cropbar[hidden] { display: none; }
+.sk-cropbar span { flex: 1; }
+.sk-hint { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); padding: 6px 12px; border-radius: 10px; background: rgba(0, 0, 0, .75); font-size: 14px; pointer-events: none; }
 .sk .btn { color: #fff; border-color: rgba(255, 255, 255, .25); background: rgba(255, 255, 255, .08); min-height: 44px; }
 .sk .btn.primary { background: #6FC29A; color: #0B1A12; border-color: #6FC29A; }
-.sk-stage { flex: 1; min-height: 0; display: grid; place-items: center; padding: 4px 8px; overflow: hidden; }
+.sk-stage { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; padding: 4px 8px; overflow: hidden; }
 .sk-stage canvas { touch-action: none; display: block; background: #222; border-radius: 4px; }
 .sk-textbar { display: flex; gap: 8px; padding: 8px 12px; }
-.sk-textbar input { flex: 1; background: #1c2621; color: #fff; border-color: rgba(255, 255, 255, .3); }
+.sk-textbar textarea { flex: 1; min-width: 0; min-height: 0; height: 76px; overflow-y: auto; background: #1c2621; color: #fff; border-color: rgba(255, 255, 255, .3); }
 .sk-tools { padding: 8px 12px 12px; display: flex; flex-direction: column; gap: 8px; background: #151d19; border-top: 1px solid rgba(255, 255, 255, .1); }
 .sk-row { display: flex; gap: 4px; justify-content: center; align-items: center; flex-wrap: nowrap; }
 .sk-tool { width: 42px; height: 46px; flex: none; border-radius: 12px; border: 1.5px solid rgba(255, 255, 255, .2); background: transparent; color: #fff; display: grid; place-items: center; }
@@ -425,12 +446,13 @@ const SupLib = (function () {
         body.push(para(runs(it.text || '', {}), { style: 'ListParagraph', numId: 1, keepNext: tail, after: tail ? 60 : 0 }));
       }
       if (ph.length === 1) {
-        body.push(para(drawing(ph[0], 15.4 * CM, 13 * CM, undefined, true), { ind: indent, line: 240, after: 160 }));
+        body.push(para(drawing(ph[0], 15.4 * CM * (ph[0].k || 1), 13 * CM * (ph[0].k || 1), undefined, true), { ind: indent, line: 240, after: 160 }));
       } else {
-        for (let i = 0; i < ph.length; i += 2) {
-          const row = [ph[i], ph[i + 1]].filter(Boolean);
+        for (let i = 0, n; i < ph.length; i += n) {
+          n = Math.max(1, (it.rows || []).shift() || 2);
+          const row = ph.slice(i, i + n);
           const sp = '<w:r>' + rpr({}) + '<w:t xml:space="preserve">   </w:t></w:r>';
-          body.push(para(row.map(p => drawing(p, 7.5 * CM, 9 * CM, undefined, true)).join(sp), { ind: indent, line: 240, after: 160 }));
+          body.push(para(row.map(p => drawing(p, 7.5 * CM * (p.k || 1), 9 * CM * (p.k || 1), undefined, true)).join(sp), { ind: indent, line: 240, after: 160 }));
         }
       }
       if ((it.docs || []).length) body.push(para(runs('מסמכים מצורפים: ' + it.docs.join(', '), { c: '66756B' }), { ind: indent, after: 160 }));
@@ -585,6 +607,9 @@ const DEFAULT_FOOTER = { src: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
     image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 9"/>',
     pen: '<path d="M4 20l1-4L16 5l3 3L8 19z"/>',
     arrow: '<path d="M5 19L19 5M10 5h9v9"/>',
+    line: '<path d="M5 19L19 5"/>',
+    pick: '<path d="M6 3l13 8-6 1.5L10 19z"/>',
+    crop: '<path d="M7 2v15h15M2 7h15v15"/>',
     ellipse: '<ellipse cx="12" cy="12" rx="8" ry="6"/>',
     rect: '<rect x="4" y="6" width="16" height="12" rx="1"/>',
     text: '<path d="M5 6h14M12 6v13M9 19h6"/>',
@@ -647,7 +672,8 @@ const DEFAULT_FOOTER = { src: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
   function summarize(r) {
     let photos = 0;
     r.findings.forEach(f => { photos += f.photos.length; });
-    return { id: r.id, projectId: r.projectId || '', projNo: r.projNo || '', project: r.project, date: r.date, location: r.location, updatedAt: r.updatedAt || 0, total: r.findings.length, photos };
+    return { id: r.id, projectId: r.projectId || '', projNo: r.projNo || '', project: r.project, date: r.date, location: r.location, updatedAt: r.updatedAt || 0, total: r.findings.length, photos,
+      people: (r.attendees || []).concat(r.cc || []).filter(a => String(a.name || '').trim()).map(a => ({ name: a.name, role: a.role || '', org: a.org || '', email: a.email || '' })) };
   }
 
   /* ---------- factories ---------- */
@@ -665,7 +691,7 @@ const DEFAULT_FOOTER = { src: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
     const s = S.settings;
     const r = { id: uid(), projectId: (from && from.projectId) || uid(), createdAt: Date.now(), updatedAt: Date.now(), letterDate: todayISO(), date: todayISO(), projNo: nextProjNo(), project: '', location: '', attendees: [], cc: [], ccAll: true, ccExtra: '', findings: [] };
     if (from) {
-      r.project = from.project || ''; r.projNo = from.projNo || r.projNo; r.location = from.location || ''; r.ccAll = from.ccAll !== false; r.ccExtra = '';
+      r.project = from.project || ''; r.projNo = from.projNo || r.projNo; r.location = from.location || ''; r.ccAll = from.ccAll !== false; r.ccExtra = ''; if (from.photoSize) r.photoSize = from.photoSize;
       r.attendees = from.attendees.map(a => newAttendee({ name: a.name, role: a.role, org: a.org, email: a.email || '' }));
       r.cc = (from.cc || []).map(a => newAttendee({ name: a.name, role: a.role, org: a.org, email: a.email || '' }));
     } else if (s.supervisorName || s.officeName) {
@@ -687,6 +713,19 @@ const DEFAULT_FOOTER = { src: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
   const curFinding = () => S.report && S.report.findings.find(f => f.id === S.fid);
   const photoSrc = p => p.flat || p.orig;
   const photoDims = p => p.flat ? { w: p.fw, h: p.fh } : { w: p.w, h: p.h };
+  /* photo size in the document: each photo's own choice, else the report's, else large */
+  const photoSize = (r, p) => p.size || r.photoSize || 'l';
+  const PHOTO_K = { one: { l: 1, m: .7, s: .45 }, many: { l: 1, m: .8, s: .62 } };
+  const photoK = (r, p, many) => PHOTO_K[many ? 'many' : 'one'][photoSize(r, p)];
+  /* photos side by side: two in a row, or three when all of them are small */
+  function photoRows(r, list) {
+    const rows = [];
+    list.forEach(p => {
+      const row = rows[rows.length - 1];
+      if (row && row.length < (row.concat([p]).every(x => photoSize(r, x) === 's') ? 3 : 2)) row.push(p); else rows.push([p]);
+    });
+    return rows;
+  }
   const letterImg = kind => {
     const v = S.settings[kind + 'Img'];
     if (v === undefined) return kind === 'header' ? DEFAULT_HEADER : DEFAULT_FOOTER;
@@ -713,6 +752,57 @@ const DEFAULT_FOOTER = { src: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) && !seen.has(e)) { seen.add(e); out.push({ email: e, name: a.name || '' }); }
     });
     return out;
+  }
+
+  /* ---------- people memory (derived from the saved reports, so it syncs and is deleted with them) ---------- */
+  const nameKey = s => String(s || '').replace(/["'״׳”“’‘]/g, '').replace(/[-־–]/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+  /* One entry per name + company, newest visit first; fields left empty in the newest are completed from older reports. */
+  function peopleBook() {
+    const book = new Map();
+    S.summaries.filter(x => !(S.report && x.id === S.report.id))
+      .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || b.updatedAt - a.updatedAt)
+      .forEach(x => (x.people || []).forEach(q => {
+        const n = nameKey(q.name), v = { name: q.name.trim(), role: q.role.trim(), org: q.org.trim(), email: q.email.trim() };
+        if (!n || !(v.role || v.org || v.email)) return;
+        if (!book.has(n)) book.set(n, []);
+        const same = book.get(n), o = nameKey(v.org);
+        const e = same.find(y => nameKey(y.org) === o) || (same.length && (!o || !same[0].org) ? same[0] : null);
+        if (!e) { same.push(v); return; }
+        ['role', 'org', 'email'].forEach(k => { if (!e[k]) e[k] = v[k]; });
+      }));
+    return book;
+  }
+  function findPeople(text) {
+    const q = nameKey(text), out = []; if (!q) return out;
+    peopleBook().forEach((list, n) => { if ((' ' + n).includes(' ' + q)) out.push(...list.map(v => ({ v, rank: n === q ? 0 : n.startsWith(q) ? 1 : 2 }))); });
+    return out.sort((a, b) => a.rank - b.rank).slice(0, 5).map(x => x.v);
+  }
+  const isNameField = t => !!(t.dataset && /^[ac]:.*:name$/.test(t.dataset.bind || ''));
+  const rowPerson = row => { const id = row.dataset.pid; return S.report && S.report.attendees.concat(S.report.cc || []).find(a => a.id === id); };
+  let sugList = [];
+  function hidePeople() { $$('.sug').forEach(x => x.remove()); sugList = []; }
+  function showPeople(input) {
+    hidePeople();
+    const row = input.closest('.att'), a = rowPerson(row); if (!a) return;
+    sugList = findPeople(input.value).filter(v => ['name', 'role', 'org', 'email'].some(k => v[k] !== (a[k] || '')));
+    if (!sugList.length) return;
+    $('.top-r', row).insertAdjacentHTML('afterend', '<div class="sug" role="group" aria-label="אנשים מדוחות קודמים">' + sugList.map((v, i) =>
+      '<button type="button" data-act="person-pick" data-i="' + i + '"><b>' + esc(v.name) + '</b><span>' + esc([v.role, v.org].filter(Boolean).join(' · ')) + '</span>' +
+      (v.email ? '<span><bdi>' + esc(v.email) + '</bdi></span>' : '') + '</button>').join('') + '</div>');
+    const vv = window.visualViewport, bottom = vv ? vv.offsetTop + vv.height : window.innerHeight;
+    const over = $('.sug', row).getBoundingClientRect().bottom - (bottom - 90), room = input.getBoundingClientRect().top - 90;
+    if (over > 0 && room > 0) window.scrollBy(0, Math.min(over, room));
+  }
+  function fillPerson(row, v) {
+    const a = rowPerson(row); if (!a) return;
+    ['name', 'role', 'org', 'email'].forEach(k => { a[k] = v[k]; const i = $('[data-bind$=":' + k + '"]', row); if (i) i.value = v[k]; });
+    touch();
+  }
+  /* A full name typed by hand fills the details only when they are all empty and there is just one such person. */
+  function autoPerson(input) {
+    const row = input.closest('.att'), a = rowPerson(row); if (!a || a.role || a.org || a.email) return;
+    const list = peopleBook().get(nameKey(input.value)) || [];
+    if (list.length === 1) { fillPerson(row, list[0]); toast('הפרטים מולאו מדו״ח קודם'); }
   }
 
   const saveSettings = () => { S.settings.updatedAt = Date.now(); cloudSoon(); return DB.setMeta('settings', S.settings); };
@@ -994,7 +1084,7 @@ const DEFAULT_FOOTER = { src: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
   function go(screen, tab) {
     if (typeof recStop === 'function' && REC.on) recStop();
     S.screen = screen; if (tab) S.tab = tab;
-    S.pvTok++;
+    S.pvTok++; pvSel = null;
     render(); window.scrollTo(0, 0);
   }
   function render() {
@@ -1129,7 +1219,7 @@ const DEFAULT_FOOTER = { src: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
   }
   function attRow(a, kind) {
     const p = (kind || 'a') + ':' + a.id + ':', del = kind === 'c' ? 'cc-del' : 'att-del';
-    return '<div class="att"><div class="top-r"><input type="text" placeholder="שם" aria-label="שם" value="' + esc(a.name) + '" data-bind="' + p + 'name">' +
+    return '<div class="att" data-pid="' + a.id + '"><div class="top-r"><input type="text" autocomplete="off" placeholder="שם" aria-label="שם" value="' + esc(a.name) + '" data-bind="' + p + 'name">' +
       '<button class="icon-btn" data-act="' + del + '" data-id="' + a.id + '" aria-label="הסר">' + icon('x') + '</button></div>' +
       '<div class="grid2"><input type="text" list="roles" placeholder="תפקיד" aria-label="תפקיד" value="' + esc(a.role) + '" data-bind="' + p + 'role">' +
       '<input type="text" placeholder="חברה / גוף" aria-label="חברה או גוף" value="' + esc(a.org) + '" data-bind="' + p + 'org"></div>' +
@@ -1146,9 +1236,9 @@ const DEFAULT_FOOTER = { src: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       '<div class="grid2" style="margin-top:12px"><div class="fld"><label>תאריך הביקור</label><input type="date" data-bind="r:date" value="' + esc(r.date) + '"></div>' +
       '<div class="fld"><label>תאריך הדו״ח</label><input type="date" data-bind="r:letterDate" value="' + esc(r.letterDate) + '"></div></div></div>' +
       '<div class="card"><h2>משתתפים</h2><datalist id="roles">' + ROLES.map(x => '<option value="' + esc(x) + '">').join('') + '</datalist>' +
-      '<div id="atts">' + r.attendees.map(attRow).join('') + '</div>' +
+      '<div id="atts">' + r.attendees.map(a => attRow(a)).join('') + '</div>' +
       '<button class="btn soft" style="margin-top:12px;width:100%" data-act="att-add">' + icon('plus') + ' הוסף משתתף</button>' +
-      '<p style="margin:10px 0 0;font-size:13px;color:var(--muted)">משתתפים עם אותו תפקיד ואותה חברה מופיעים בדו״ח בשורה אחת.</p></div>' +
+      '<p style="margin:10px 0 0;font-size:13px;color:var(--muted)">משתתפים עם אותו תפקיד ואותה חברה מופיעים בדו״ח בשורה אחת. כשמקלידים שם שכבר הופיע בדו״ח קודם, אפשר לבחור אותו והפרטים יתמלאו.</p></div>' +
       '<div class="card"><h2>מכותבים (העתק)</h2><label class="chk"><input type="checkbox" data-bind="r:ccAll"' + (r.ccAll ? ' checked' : '') + '><span>העתק לכל המשתתפים</span></label>' +
       '<div id="ccs" style="margin-top:12px">' + (r.cc || []).map(ccRow).join('') + '</div>' +
       '<button class="btn soft" style="margin-top:12px;width:100%" data-act="cc-add">' + icon('plus') + ' הוסף מכותב</button></div>' +
@@ -1176,18 +1266,25 @@ const DEFAULT_FOOTER = { src: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
     if (nb && !nb.disabled) nb.focus();
     toast('הערה ' + (i + 1) + ' הועברה למקום ' + (j + 1));
   }
+  /* back to the list, scrolled so that the remark at place i is in the middle (after the last one: the end of the list) */
+  function toFindings(i) {
+    go('report', 'findings');
+    const next = $$('.irow', APP)[i];
+    if (next) next.scrollIntoView({ block: 'center' }); else window.scrollTo(0, document.documentElement.scrollHeight);
+  }
   function viewFindingsTab() {
     const r = S.report;
     return '<div class="stack"><button class="btn primary big" data-act="f-new">' + icon('plus', 22) + ' הערה חדשה</button>' +
       (r.findings.length ? r.findings.map((f, i, all) => findingItem(f, i, all)).join('') :
-        '<div class="empty"><b>עוד אין הערות</b>לחץ על ״הערה חדשה״, צלם, הוסף סקיצה וכתוב את ההוראה לקבלן.</div>') + '</div>';
+        '<div class="empty"><b>עוד אין הערות</b>לחץ על ״הערה חדשה״, צלם, הוסף סקיצה וכתוב את ההוראה לקבלן.</div>') +
+      (r.findings.length > 3 ? '<button class="btn soft" data-act="f-new">' + icon('plus') + ' הערה חדשה</button>' : '') + '</div>';
   }
   function photosHTML(f) {
     if (!f.photos.length) return '<div class="ph-empty">עוד אין תמונות. צלם או בחר מהגלריה.</div>';
     return f.photos.map(p => {
-      const has = p.marks && p.marks.length;
+      const has = p.marks && p.marks.length, tag = has ? 'סקיצה' : p.crop ? 'חתוך' : 'ציור וחיתוך';
       return '<div class="ph-tile"><button class="ph-main" data-act="sk-open" data-pid="' + p.id + '" aria-label="פתח סקיצה על התמונה"><img src="' + (p.th || photoSrc(p)) + '" alt="">' +
-        '<span class="edit' + (has ? ' on' : '') + '">' + icon('pen', 14) + (has ? 'סקיצה' : 'צייר') + '</span></button>' +
+        '<span class="edit' + (has || p.crop ? ' on' : '') + '">' + icon('pen', 14) + tag + '</span></button>' +
         '<button class="ph-del" data-act="ph-del" data-pid="' + p.id + '" aria-label="מחק תמונה">' + icon('x', 16) + '</button></div>';
     }).join('');
   }
@@ -1198,7 +1295,7 @@ const DEFAULT_FOOTER = { src: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       '<div class="stack">' +
       '<div class="card"><h2>תמונות</h2><div class="photos" id="photos">' + photosHTML(f) + '</div>' +
       '<div class="row"><button class="btn primary" data-act="cam">' + icon('camera') + ' צלם</button><button class="btn" data-act="gal">' + icon('image') + ' מהגלריה</button></div>' +
-      '<p style="margin:10px 0 0;font-size:13px;color:var(--muted)">הקש על תמונה כדי לצייר עליה חצים, עיגולים והערות.</p></div>' +
+      '<p style="margin:10px 0 0;font-size:13px;color:var(--muted)">הקש על תמונה כדי לצייר עליה או לחתוך אותה. את הגודל שלה במסמך קובעים בלשונית ייצוא.</p></div>' +
       '<div class="card"><h2>כותרת ההערה</h2>' + fld('כותרת (לא חובה)', 'f:title', f.title, 'placeholder="למשל: ריצוף שביל אופניים"') +
       '<p style="margin:8px 0 0;font-size:13px;color:var(--muted)">אם תשאיר ריק, בדו״ח יופיע רק המספר.</p></div>' +
       '<div class="card"><h2>הערה / הוראה לקבלן</h2>' +
@@ -1229,7 +1326,24 @@ const DEFAULT_FOOTER = { src: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
         '<button class="btn primary" style="width:100%" data-act="send-mail">' + icon('file') + ' שלח PDF לכל הנמענים</button>' +
         '<p style="margin:10px 0 0;font-size:13px;color:var(--muted)">הכתובות נלקחות מהמשתתפים והמכותבים. בטלפון ייפתח תפריט שיתוף, ובמחשב יורד קובץ ה-PDF ונפתח מייל עם הנמענים. את הקובץ צריך לצרף ידנית.</p>' :
         '<p style="margin:0;font-size:14px;color:var(--muted)">הוסף כתובות מייל בלשונית פרטים (משתתפים או מכותבים) כדי לשלוח את הדו״ח.</p>') + '</div>' +
-      '<div class="card"><h2>תצוגה מקדימה</h2><div class="pv" id="pv"><div class="pv-note">מכין תצוגה…</div></div></div></div>';
+      '<div class="card"><h2>תצוגה מקדימה</h2>' +
+      (photos ? '<p style="margin:0 0 8px;font-size:13px;color:var(--muted)">גודל כל התמונות במסמך:</p><div id="pv-all">' + sizeSeg('all', r.findings.some(f => f.photos.some(p => p.size)) ? '' : r.photoSize || 'l') + '</div>' +
+        '<p style="margin:8px 0 12px;font-size:13px;color:var(--muted)">כדי לשנות תמונה אחת או לחתוך אותה, הקש עליה בתצוגה.</p>' : '') +
+      '<div class="pv" id="pv"><div class="pv-note">מכין תצוגה…</div></div></div></div>';
+  }
+
+  const sizeSeg = (scope, cur) => '<div class="seg" role="group" aria-label="גודל במסמך">' + [['l', 'גדול'], ['m', 'בינוני'], ['s', 'קטן']].map(x =>
+    '<button type="button" data-act="ph-size" data-scope="' + scope + '" data-v="' + x[0] + '" aria-pressed="' + (cur === x[0]) + '">' + x[1] + '</button>').join('') + '</div>';
+  let pvSel = null;
+  const pvPhoto = () => { const f = pvSel && S.report && S.report.findings.find(x => x.id === pvSel.fid); return f && f.photos.find(p => p.id === pvSel.pid); };
+  function pvBar() {
+    const p = pvPhoto(); let el = $('#pv-bar');
+    $$('.pv-ph').forEach(b => b.classList.toggle('on', !!p && b.dataset.pid === p.id));
+    const all = $('#pv-all'); if (all) all.innerHTML = sizeSeg('all', S.report.findings.some(f => f.photos.some(x => x.size)) ? '' : S.report.photoSize || 'l');
+    if (!p) { if (el) el.remove(); return; }
+    if (!el) { el = document.createElement('div'); el.id = 'pv-bar'; el.className = 'pv-bar'; APP.appendChild(el); }
+    el.innerHTML = '<div><div class="row"><b>' + esc(pvSel.label) + '</b><button class="btn small" data-act="pv-crop">' + icon('crop') + ' חיתוך וציור</button>' +
+      '<button class="icon-btn" data-act="pv-close" aria-label="סגור">' + icon('x') + '</button></div>' + sizeSeg('one', photoSize(S.report, p)) + '</div>';
   }
 
   /* ---------- letter layout engine (canvas pages shared by preview and PDF) ---------- */
@@ -1349,8 +1463,8 @@ const DEFAULT_FOOTER = { src: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       const dl = (f.docs || []).length ? wrap('מסמכים מצורפים: ' + f.docs.map(d => d.name).join(', '), tf, TW) : [];
       const textH = Math.max(1, tl.length + lines.length) * LH;
       const P = f.photos.filter(p => imgs.has(p.id));
-      const rows = P.length === 1 ? [[P[0]]] : P.reduce((a, p, i) => { if (i % 2 === 0) a.push([p]); else a[a.length - 1].push(p); return a; }, []);
-      const size = (p, many) => { const im = imgs.get(p.id); return many ? fit(im.naturalWidth, im.naturalHeight, (TW - 12) / 2, 330) : fit(im.naturalWidth, im.naturalHeight, TW, 500); };
+      const rows = photoRows(r, P);
+      const size = (p, many) => { const im = imgs.get(p.id), k = photoK(r, p, many); return many ? fit(im.naturalWidth, im.naturalHeight, (TW - 12) / 2 * k, 330 * k) : fit(im.naturalWidth, im.naturalHeight, TW * k, 500 * k); };
       const rowH = row => Math.max.apply(null, row.map(p => size(p, P.length > 1).h));
       const need = textH + 6 + (rows.length ? rowH(rows[0]) : 0);
       if (y + need > BOTTOM && need <= BOTTOM - TOP) newPage();
@@ -1365,7 +1479,7 @@ const DEFAULT_FOOTER = { src: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
         let xr = right - IND;
         row.forEach(p => {
           const sz = size(p, P.length > 1), im = imgs.get(p.id);
-          ops.push({ k: 'i', img: im, x: xr - sz.w, y, w: sz.w, h: sz.h, rad: 8 });
+          ops.push({ k: 'i', img: im, x: xr - sz.w, y, w: sz.w, h: sz.h, rad: 8, fid: f.id, pid: p.id, label: 'תמונה ' + (f.photos.indexOf(p) + 1) + ' בהערה ' + (idx + 1) });
           xr -= sz.w + 12;
         });
         y += h + 16;
@@ -1439,11 +1553,18 @@ const DEFAULT_FOOTER = { src: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       for (let i = 0; i < lay.pages.length; i++) {
         const cv = renderPage(lay, i, 1.3);
         cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'עמוד ' + (i + 1) + ' מתוך ' + lay.pages.length);
-        frag.appendChild(cv);
+        const pg = document.createElement('div'); pg.className = 'pv-page'; pg.appendChild(cv);
+        lay.pages[i].filter(op => op.pid).forEach(op => {
+          const b = document.createElement('button'); b.type = 'button'; b.className = 'pv-ph';
+          b.dataset.act = 'pv-photo'; b.dataset.pid = op.pid; b.dataset.fid = op.fid; b.setAttribute('aria-label', op.label);
+          b.style.cssText = 'left:' + op.x / PW * 100 + '%;top:' + op.y / PH * 100 + '%;width:' + op.w / PW * 100 + '%;height:' + op.h / PH * 100 + '%';
+          pg.appendChild(b);
+        });
+        frag.appendChild(pg);
         if (i % 2 === 1) await tick();
         if (tok !== S.pvTok) return;
       }
-      $('#pv').replaceChildren(frag);
+      $('#pv').replaceChildren(frag); pvBar();
     } catch (e) {
       console.error(e);
       const b = $('#pv'); if (b) b.innerHTML = '<div class="pv-note">לא הצלחתי להכין תצוגה מקדימה. אפשר עדיין להוריד את הקבצים.</div>';
@@ -1480,7 +1601,8 @@ const DEFAULT_FOOTER = { src: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       participants: participantLines(r.attendees),
       items: r.findings.map(f => ({
         title: f.title, text: f.text, docs: (f.docs || []).map(d => d.name),
-        photos: f.photos.map(p => { const d = photoDims(p); return { bytes: dataBytes(photoSrc(p)), w: d.w, h: d.h, ext: 'jpg' }; })
+        photos: f.photos.map(p => { const d = photoDims(p); return { bytes: dataBytes(photoSrc(p)), w: d.w, h: d.h, ext: 'jpg', k: photoK(r, p, f.photos.length > 1) }; }),
+        rows: photoRows(r, f.photos).map(x => x.length)
       })),
       cc: ccLines(r), signTitle: s.signTitle, signName: s.supervisorName,
       signature: imgBytes(s.signature, 'png'), header: imgBytes(letterImg('header'), 'jpg'), footer: imgBytes(letterImg('footer'), 'jpg')
@@ -1539,7 +1661,7 @@ const DEFAULT_FOOTER = { src: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
   /* ---------- sketch editor ---------- */
   const COLORS = ['#E5322D', '#FFD60A', '#1E78FF', '#FFFFFF', '#111111'];
   const LW = { s: 3, m: 6, l: 11 }, TS = { s: 28, m: 40, l: 60 };
-  const SK = { open: false, f: null, p: null, img: null, W: 0, H: 0, marks: [], cur: null, tool: 'pen', color: COLORS[0], size: 'm', tpos: null, down: false, sel: -1, editIdx: -1, drag: null };
+  const SK = { open: false, f: null, p: null, img: null, W: 0, H: 0, marks: [], cur: null, tool: 'pen', color: COLORS[0], size: 'm', tpos: null, down: false, sel: -1, editIdx: -1, drag: null, gone: [], crop: null, cdrag: null };
   const skCv = () => $('#sk-cv');
 
   function contrast(c) { return (c === '#FFFFFF' || c === '#FFD60A') ? '#111111' : '#FFFFFF'; }
@@ -1561,6 +1683,8 @@ const DEFAULT_FOOTER = { src: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
           m.pts.forEach((q, i) => { if (i) ctx.lineTo(q[0] * W, q[1] * H); else ctx.moveTo(q[0] * W, q[1] * H); });
           if (m.pts.length === 1) ctx.lineTo(m.pts[0][0] * W + .1, m.pts[0][1] * H);
           ctx.stroke();
+        } else if (m.t === 'line') {
+          ctx.beginPath(); ctx.moveTo(m.a[0] * W, m.a[1] * H); ctx.lineTo(m.b[0] * W, m.b[1] * H); ctx.stroke();
         } else if (m.t === 'arrow') {
           const ax = m.a[0] * W, ay = m.a[1] * H, bx = m.b[0] * W, by = m.b[1] * H, ang = Math.atan2(by - ay, bx - ax), hl = Math.max(16 * u, m.w * u * 4);
           ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
@@ -1594,15 +1718,88 @@ const DEFAULT_FOOTER = { src: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
     }
     return -1;
   }
+  /* outline of a drawn mark as canvas points, used for selecting it by tap */
+  function skOutline(m) {
+    const P = (x, y) => [x * SK.W, y * SK.H];
+    if (m.t === 'pen') return m.pts.map(q => P(q[0], q[1]));
+    const [ax, ay] = m.a, [bx, by] = m.b;
+    if (m.t === 'rect') return [P(ax, ay), P(bx, ay), P(bx, by), P(ax, by), P(ax, ay)];
+    if (m.t === 'ellipse') return Array.from({ length: 49 }, (_, i) => { const t = i / 24 * Math.PI; return P((ax + bx) / 2 + Math.cos(t) * (bx - ax) / 2, (ay + by) / 2 + Math.sin(t) * (by - ay) / 2); });
+    return [P(ax, ay), P(bx, by)];
+  }
+  function markBox(m) {
+    if (m.t === 'text') return textBox(m);
+    const o = skOutline(m), xs = o.map(q => q[0]), ys = o.map(q => q[1]), g = m.w * SK.W / 800 * (m.t === 'arrow' ? 2.5 : 1) + 8 * SK.W / 800;
+    const x = Math.min(...xs) - g, y = Math.min(...ys) - g;
+    return { x, y, w: Math.max(...xs) + g - x, h: Math.max(...ys) + g - y };
+  }
+  /* any mark under the finger: the closest line within reach, otherwise the smallest closed shape around the point */
+  function skPick(q) {
+    const t = skHit(q); if (t >= 0) return t;
+    const px = q[0] * SK.W, py = q[1] * SK.H, reach = 18 * SK.W / Math.max(1, skCv().clientWidth);
+    let best = -1, bd = Infinity, inside = -1, area = Infinity;
+    SK.marks.forEach((m, i) => {
+      if (m.t === 'text') return;
+      const o = skOutline(m); let d = Infinity;
+      o.forEach((a, k) => {
+        const b = o[k + 1] || a, dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy;
+        const f = l ? Math.min(1, Math.max(0, ((px - a[0]) * dx + (py - a[1]) * dy) / l)) : 0;
+        d = Math.min(d, Math.hypot(px - a[0] - f * dx, py - a[1] - f * dy));
+      });
+      d = Math.max(0, d - m.w * SK.W / 1600);
+      if (d <= reach && d <= bd) { bd = d; best = i; }
+      if (m.t === 'rect' || m.t === 'ellipse') {
+        const b = markBox(m);
+        if (px >= b.x && px <= b.x + b.w && py >= b.y && py <= b.y + b.h && b.w * b.h <= area) { area = b.w * b.h; inside = i; }
+      }
+    });
+    return best >= 0 ? best : inside;
+  }
+  /* crop is kept as fractions of the original [x, y, w, h], so it can always be changed or removed */
+  const cropPx = (c, W, H) => c ? { x: Math.round(c[0] * W), y: Math.round(c[1] * H), w: Math.max(1, Math.round(c[2] * W)), h: Math.max(1, Math.round(c[3] * H)) } : { x: 0, y: 0, w: W, h: H };
+  function cropGrab(q) {
+    const c = SK.crop || [0, 0, 1, 1], cv = skCv(), rx = 28 / Math.max(1, cv.clientWidth), ry = 28 / Math.max(1, cv.clientHeight);
+    const [x, y] = q, x2 = c[0] + c[2], y2 = c[1] + c[3];
+    if (x < c[0] - rx || x > x2 + rx || y < c[1] - ry || y > y2 + ry) return null;
+    const side = (v, a, b, t) => { const da = Math.abs(v - a), db = Math.abs(v - b); return Math.min(da, db) > t ? 0 : da <= db ? -1 : 1; };
+    return { q, c: c.slice(), h: side(x, c[0], x2, Math.min(rx, c[2] / 3)), v: side(y, c[1], y2, Math.min(ry, c[3] / 3)) };
+  }
+  function cropMove(q) {
+    const d = SK.cdrag, dx = q[0] - d.q[0], dy = q[1] - d.q[1], lim = (v, a, b) => Math.min(b, Math.max(a, v)), MIN = .1;
+    let [x, y, w, h] = d.c;
+    if (!d.h && !d.v) { x = lim(x + dx, 0, 1 - w); y = lim(y + dy, 0, 1 - h); }
+    if (d.h < 0) { const n = lim(x + dx, 0, x + w - MIN); w += x - n; x = n; } else if (d.h > 0) w = lim(w + dx, MIN, 1 - x);
+    if (d.v < 0) { const n = lim(y + dy, 0, y + h - MIN); h += y - n; y = n; } else if (d.v > 0) h = lim(h + dy, MIN, 1 - y);
+    SK.crop = w > .995 && h > .995 ? null : [x, y, w, h];
+  }
+  function drawCrop(ctx) {
+    const edit = SK.tool === 'crop'; if (!SK.crop && !edit) return;
+    const b = cropPx(SK.crop, SK.W, SK.H), k = SK.W / Math.max(1, skCv().clientWidth);
+    ctx.save(); ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.beginPath(); ctx.rect(0, 0, SK.W, SK.H); ctx.rect(b.x, b.y, b.w, b.h); ctx.fill('evenodd');
+    if (edit) {
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 2 * k; ctx.strokeRect(b.x + k, b.y + k, b.w - 2 * k, b.h - 2 * k);
+      const L = Math.min(24 * k, b.w / 3, b.h / 3), g = 3 * k; ctx.lineWidth = 6 * k; ctx.strokeStyle = '#6FC29A';
+      [[b.x + g, b.y + g, 1, 1], [b.x + b.w - g, b.y + g, -1, 1], [b.x + g, b.y + b.h - g, 1, -1], [b.x + b.w - g, b.y + b.h - g, -1, -1]].forEach(a => {
+        ctx.beginPath(); ctx.moveTo(a[0] + a[2] * L, a[1]); ctx.lineTo(a[0], a[1]); ctx.lineTo(a[0], a[1] + a[3] * L); ctx.stroke();
+      });
+    }
+    ctx.restore();
+  }
+  function skRemove(i) { SK.gone.push({ i, m: SK.marks.splice(i, 1)[0] }); SK.sel = -1; SK.editIdx = -1; }
+  function skAdd(m) { SK.marks.push(m); SK.gone = []; }
+  /* text typed but not yet confirmed is kept rather than lost */
+  function skCommit() { if (!$('#sk-textbar').hidden && $('#sk-text').value.trim()) skTextOk(); }
   function skRedraw() {
     const cv = skCv(), ctx = cv.getContext('2d');
     ctx.clearRect(0, 0, SK.W, SK.H);
     ctx.drawImage(SK.img, 0, 0, SK.W, SK.H);
     drawMarks(ctx, SK.W, SK.H, SK.cur ? SK.marks.concat([SK.cur]) : SK.marks);
-    if (SK.sel >= 0 && SK.marks[SK.sel] && SK.marks[SK.sel].t === 'text') {
-      const b = textBox(SK.marks[SK.sel]);
-      ctx.save(); ctx.strokeStyle = '#6FC29A'; ctx.lineWidth = 2.5 * SK.W / 800; ctx.setLineDash([8, 6]);
-      ctx.strokeRect(b.x, b.y, b.w, b.h); ctx.restore();
+    drawCrop(ctx);
+    if (SK.sel >= 0 && SK.marks[SK.sel]) {
+      const b = markBox(SK.marks[SK.sel]);
+      const k = SK.W / Math.max(1, skCv().clientWidth);
+      ctx.save(); ctx.lineWidth = 2 * k; ctx.strokeStyle = '#111'; ctx.strokeRect(b.x, b.y, b.w, b.h);
+      ctx.strokeStyle = '#fff'; ctx.setLineDash([6 * k, 5 * k]); ctx.strokeRect(b.x, b.y, b.w, b.h); ctx.restore();
     }
     if (SK.tpos) {
       ctx.save(); ctx.strokeStyle = SK.color; ctx.lineWidth = 3 * SK.W / 800; ctx.setLineDash([8, 6]);
@@ -1620,32 +1817,41 @@ const DEFAULT_FOOTER = { src: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
     $$('.sk-size').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.size === SK.size)));
     $('#sk-textbar').hidden = !(SK.tool === 'text' && (SK.tpos || SK.editIdx >= 0));
     $('#sk-text-ok').textContent = SK.editIdx >= 0 ? 'עדכן' : 'הוסף';
-    $('#sk-del').hidden = !(SK.sel >= 0 && SK.marks[SK.sel] && SK.marks[SK.sel].t === 'text');
-    $('#sk-undo').disabled = !SK.marks.length;
+    const on = SK.sel >= 0 && !!SK.marks[SK.sel];
+    $('#sk-del').disabled = !SK.marks.length; $('#sk-del').classList.toggle('on', on);
+    $('#sk-cropbar').hidden = SK.tool !== 'crop'; $('#sk-uncrop').disabled = !SK.crop;
+    $('#sk-undo').disabled = SK.tool === 'crop' || !SK.marks.length && !SK.gone.length;
+    const h = $('#sk-hint'); h.hidden = SK.tool !== 'pick';
+    h.textContent = !SK.marks.length ? 'אין אובייקטים על התמונה' : on ? 'לחץ על הפח כדי למחוק את האובייקט המסומן' : 'הקש על האובייקט שברצונך למחוק';
+    skFit();
   }
-  async function skOpen(pid) {
+  async function skOpen(pid, tool) {
     const f = curFinding(), p = f && f.photos.find(x => x.id === pid); if (!p) return;
     busy('פותח תמונה…');
     try { SK.img = await loadImg(p.orig); } catch (e) { busy(null); toast('לא הצלחתי לפתוח את התמונה'); return; }
     busy(null);
     SK.f = f; SK.p = p; SK.W = p.w || SK.img.naturalWidth; SK.H = p.h || SK.img.naturalHeight;
-    SK.marks = JSON.parse(JSON.stringify(p.marks || [])); SK.cur = null; SK.tpos = null; SK.sel = -1; SK.editIdx = -1; SK.drag = null; SK.open = true;
+    SK.marks = JSON.parse(JSON.stringify(p.marks || [])); SK.cur = null; SK.tpos = null; SK.sel = -1; SK.editIdx = -1; SK.drag = null; SK.gone = []; SK.open = true; $('#sk-text').value = '';
+    SK.crop = p.crop ? p.crop.slice() : null; SK.cdrag = null;
+    if (tool) SK.tool = tool; else if (SK.tool === 'pick' || SK.tool === 'crop') SK.tool = 'pen';
     const cv = skCv(); cv.width = SK.W; cv.height = SK.H;
     $('#sk').hidden = false; document.body.style.overflow = 'hidden';
-    skFit(); skRedraw(); skUI();
+    skUI(); skRedraw();
     try { await document.fonts.load('700 20px Heebo', 'אבג'); } catch (e) { /* ignore */ }
   }
   function skClose() { SK.open = false; $('#sk').hidden = true; document.body.style.overflow = ''; SK.img = null; }
   function skSave() {
+    skCommit();
     const p = SK.p;
-    p.marks = SK.marks;
-    if (!SK.marks.length) { p.flat = null; p.fw = p.fh = 0; p.th = makeThumb(SK.img, SK.W, SK.H); }
+    p.marks = SK.marks; if (SK.crop) p.crop = SK.crop; else delete p.crop;
+    if (!SK.marks.length && !SK.crop) { p.flat = null; p.fw = p.fh = 0; p.th = makeThumb(SK.img, SK.W, SK.H); }
     else {
-      const c = document.createElement('canvas'); c.width = SK.W; c.height = SK.H;
-      const ctx = c.getContext('2d'); ctx.drawImage(SK.img, 0, 0, SK.W, SK.H); drawMarks(ctx, SK.W, SK.H, SK.marks);
-      p.flat = c.toDataURL('image/jpeg', 0.88); p.fw = SK.W; p.fh = SK.H; p.th = makeThumb(c, SK.W, SK.H);
+      const c = document.createElement('canvas'); const b = cropPx(SK.crop, SK.W, SK.H); c.width = b.w; c.height = b.h;
+      const ctx = c.getContext('2d'); ctx.translate(-b.x, -b.y); ctx.drawImage(SK.img, 0, 0, SK.W, SK.H); drawMarks(ctx, SK.W, SK.H, SK.marks);
+      p.flat = c.toDataURL('image/jpeg', 0.88); p.fw = b.w; p.fh = b.h; p.th = makeThumb(c, b.w, b.h);
     }
-    skClose(); touch(); updatePhotos(); toast('הסקיצה נשמרה');
+    skClose(); touch(); updatePhotos(); toast('התמונה נשמרה');
+    if (S.screen === 'report') { S.fid = null; buildPreview(); }
   }
   function skPoint(e) {
     const r = skCv().getBoundingClientRect();
@@ -1655,15 +1861,17 @@ const DEFAULT_FOOTER = { src: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
     const tool = (t, ic, label) => '<button class="sk-tool" data-act="sk-tool" data-tool="' + t + '" aria-label="' + label + '" aria-pressed="false">' + icon(ic, 24) + '</button>';
     const dot = n => '<i style="width:' + n + 'px;height:' + n + 'px"></i>';
     $('#sk').innerHTML =
-      '<div class="sk-top"><button class="btn" data-act="sk-cancel">ביטול</button><span>צייר או כתוב על התמונה</span><button class="btn primary" data-act="sk-save">סיום</button></div>' +
-      '<div class="sk-stage"><canvas id="sk-cv" aria-label="אזור ציור"></canvas></div>' +
-      '<div class="sk-textbar" id="sk-textbar" hidden><input type="text" id="sk-text" placeholder="כתוב הערה והקש הוסף" aria-label="טקסט להוספה על התמונה"><button class="btn primary" id="sk-text-ok" data-act="sk-text-ok">הוסף</button></div>' +
-      '<div class="sk-tools"><div class="sk-row">' +
-      tool('pen', 'pen', 'עט חופשי') + tool('arrow', 'arrow', 'חץ') + tool('ellipse', 'ellipse', 'עיגול') + tool('rect', 'rect', 'מלבן') + tool('text', 'text', 'טקסט') +
-      '<span class="sk-sep"></span>' +
+      '<div class="sk-top"><button class="btn" data-act="sk-cancel">ביטול</button><div class="sk-acts">' +
       '<button class="sk-tool" id="sk-undo" data-act="sk-undo" aria-label="בטל פעולה אחרונה">' + icon('undo', 24) + '</button>' +
-      '<button class="sk-tool" id="sk-del" data-act="sk-del" aria-label="מחק את הטקסט שנבחר" hidden>' + icon('trash', 22) + '</button>' +
+      '<button class="sk-tool" id="sk-del" data-act="sk-del" aria-label="מחק אובייקט">' + icon('trash', 22) + '</button>' +
       '<button class="sk-tool" data-act="sk-clear" data-arm="בטוח?" aria-label="נקה הכול" style="width:auto;padding:0 8px;font-size:13px;font-weight:700">נקה</button></div>' +
+      '<button class="btn primary" data-act="sk-save">סיום</button></div>' +
+      '<div class="sk-stage"><canvas id="sk-cv" aria-label="אזור ציור"></canvas><div class="sk-hint" id="sk-hint" role="status" hidden></div></div>' +
+      '<div class="sk-cropbar" id="sk-cropbar" hidden><span>גרור את הפינות או הצדדים כדי לחתוך</span><button class="btn small" id="sk-uncrop" data-act="sk-uncrop">תמונה מלאה</button></div>' +
+      '<div class="sk-textbar" id="sk-textbar" hidden><textarea id="sk-text" rows="2" placeholder="כתוב הערה והקש הוסף" aria-label="טקסט להוספה על התמונה"></textarea><button class="btn primary" id="sk-text-ok" data-act="sk-text-ok">הוסף</button></div>' +
+      '<div class="sk-tools"><div class="sk-row">' +
+      tool('pick', 'pick', 'בחירת אובייקט למחיקה') + tool('pen', 'pen', 'עט חופשי') + tool('line', 'line', 'קו ישר') + tool('arrow', 'arrow', 'חץ') + tool('ellipse', 'ellipse', 'עיגול') + tool('rect', 'rect', 'מלבן') + tool('text', 'text', 'טקסט') + tool('crop', 'crop', 'חיתוך התמונה') +
+      '</div>' +
       '<div class="sk-row">' + COLORS.map(c => '<button class="sk-color" data-act="sk-color" data-color="' + c + '" style="background:' + c + '" aria-label="צבע" aria-pressed="false"></button>').join('') +
       '<span class="sk-sep"></span>' +
       '<button class="sk-size" data-act="sk-size" data-size="s" aria-label="דק" aria-pressed="false">' + dot(5) + '</button>' +
@@ -1676,6 +1884,8 @@ const DEFAULT_FOOTER = { src: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       if (!SK.open) return;
       e.preventDefault(); cv.setPointerCapture(e.pointerId);
       const q = skPoint(e);
+      if (SK.tool === 'crop') { SK.cdrag = cropGrab(q); return; }
+      if (SK.tool === 'pick') { SK.sel = skPick(q); skRedraw(); skUI(); return; }
       if (SK.tool === 'text') {
         const hit = skHit(q);
         if (hit >= 0) {
@@ -1692,6 +1902,7 @@ const DEFAULT_FOOTER = { src: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       skRedraw();
     });
     cv.addEventListener('pointermove', e => {
+      if (SK.cdrag) { cropMove(skPoint(e)); skRedraw(); return; }
       if (SK.drag) {
         const q = skPoint(e), m = SK.marks[SK.drag.i];
         if (Math.hypot((q[0] + SK.drag.dx - m.p[0]) * SK.W, (q[1] + SK.drag.dy - m.p[1]) * SK.H) > 3) SK.drag.moved = true;
@@ -1705,6 +1916,7 @@ const DEFAULT_FOOTER = { src: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       skRedraw();
     });
     const end = () => {
+      if (SK.cdrag) { SK.cdrag = null; skUI(); return; }
       if (SK.drag) {
         const d = SK.drag; SK.drag = null;
         if (!d.moved) { SK.editIdx = d.i; $('#sk-text').value = SK.marks[d.i].text; skUI(); $('#sk-text').focus(); }
@@ -1714,7 +1926,7 @@ const DEFAULT_FOOTER = { src: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
       const m = SK.cur; SK.cur = null;
       if (m) {
         const tiny = m.t !== 'pen' && Math.hypot((m.b[0] - m.a[0]) * SK.W, (m.b[1] - m.a[1]) * SK.H) < 8;
-        if (!tiny) SK.marks.push(m);
+        if (!tiny) skAdd(m);
       }
       skRedraw(); skUI();
     };
@@ -1725,9 +1937,9 @@ const DEFAULT_FOOTER = { src: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
   function skTextOk() {
     const i = $('#sk-text'), v = i.value.trim();
     if (SK.editIdx >= 0 && SK.marks[SK.editIdx]) {
-      if (v) SK.marks[SK.editIdx].text = v; else { SK.marks.splice(SK.editIdx, 1); SK.sel = -1; }
+      if (v) SK.marks[SK.editIdx].text = v; else skRemove(SK.editIdx);
     } else if (v && SK.tpos) {
-      SK.marks.push({ t: 'text', c: SK.color, s: TS[SK.size], p: SK.tpos, text: v }); SK.sel = SK.marks.length - 1;
+      skAdd({ t: 'text', c: SK.color, s: TS[SK.size], p: SK.tpos, text: v }); SK.sel = SK.marks.length - 1;
     }
     i.value = ''; SK.tpos = null; SK.editIdx = -1; skRedraw(); skUI();
   }
@@ -1936,18 +2148,31 @@ const DEFAULT_FOOTER = { src: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
   }
   document.addEventListener('input', e => {
     const t = e.target;
-    if (t.matches('textarea')) autosize(t);
+    if (t.matches('textarea') && t.id !== 'sk-text') autosize(t);
     if (t.dataset && t.dataset.bind) bindValue(t);
+    if (isNameField(t)) showPeople(t);
   });
+  /* keep the focus in the name field while a suggestion is tapped, so the list is still there for the click */
+  document.addEventListener('mousedown', e => { if (e.target.closest('.sug')) e.preventDefault(); });
+  document.addEventListener('focusin', e => { if (!e.target.closest('.sug')) hidePeople(); });
   document.addEventListener('change', e => {
     const t = e.target;
     if (t.id === 'in-doc') { const files = Array.from(t.files || []); t.value = ''; addDocs(files); return; }
     if (t.id === 'in-cam' || t.id === 'in-gal') { const files = Array.from(t.files || []); const cam = t.id === 'in-cam'; t.value = ''; addPhotos(files, cam); }
     else if (t.id === 'in-img') { const f = t.files && t.files[0]; t.value = ''; setImage(pendingKind, f); }
-    else if (t.dataset && t.dataset.bind) bindValue(t);
+    else if (t.dataset && t.dataset.bind) { bindValue(t); if (isNameField(t)) autoPerson(t); }
   });
 
   const ACT = {
+    'pv-photo': (b) => { pvSel = { fid: b.dataset.fid, pid: b.dataset.pid, label: b.getAttribute('aria-label') }; pvBar(); },
+    'pv-close': () => { pvSel = null; pvBar(); },
+    'pv-crop': () => { const s = pvSel; if (!pvPhoto()) return; pvSel = null; pvBar(); S.fid = s.fid; skOpen(s.pid, 'crop'); },
+    'ph-size': (b) => {
+      const v = b.dataset.v;
+      if (b.dataset.scope === 'all') { S.report.photoSize = v; S.report.findings.forEach(f => f.photos.forEach(p => { delete p.size; })); }
+      else { const p = pvPhoto(); if (!p) return; p.size = v; }
+      touch(); pvBar(); buildPreview();
+    },
     'settings': () => go('settings'),
     'sg-open': () => sgOpen(),
     'sg-cancel': () => sgClose(),
@@ -1977,9 +2202,10 @@ const DEFAULT_FOOTER = { src: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
     'open': async (b) => { busy('פותח דו״ח…'); const r = await DB.get(b.dataset.id); busy(null); if (!r) { toast('לא הצלחתי לפתוח את הדו״ח'); return; } S.report = normalizeReport(r); S.pid = S.report.projectId || S.pid; go('report', 'details'); setSaved('נשמר'); },
     'dup': async (b) => { const from = await DB.get(b.dataset.id); if (!from) return; S.report = newReport(normalizeReport(from)); dirty = true; await flush(); go('report', 'details'); toast('נוצר דו״ח המשך עם אותו נושא, מיקום ומשתתפים'); },
     'del': (b) => armed(b, async () => { await DB.del(b.dataset.id); S.summaries = S.summaries.filter(x => x.id !== b.dataset.id); if (S.screen === 'project' && !projGroups().some(g => g.id === S.pid)) { S.pid = null; go('list'); } else render(); toast('הסבב נמחק'); }),
-    'tab': (b) => { S.tab = b.dataset.tab; S.pvTok++; render(); window.scrollTo(0, 0); },
+    'tab': (b) => { pvSel = null; S.tab = b.dataset.tab; S.pvTok++; render(); window.scrollTo(0, 0); },
     'att-add': () => { const a = newAttendee(); S.report.attendees.push(a); touch(); $('#atts').insertAdjacentHTML('beforeend', attRow(a)); const i = $('#atts .att:last-child input'); if (i) i.focus(); },
     'cc-add': () => { const a = newAttendee(); S.report.cc.push(a); touch(); $('#ccs').insertAdjacentHTML('beforeend', ccRow(a)); const i = $('#ccs .att:last-child input'); if (i) i.focus(); },
+    'person-pick': (b) => { const v = sugList[+b.dataset.i], row = b.closest('.att'); if (v) fillPerson(row, v); hidePeople(); },
     'cc-del': (b) => { S.report.cc = S.report.cc.filter(a => a.id !== b.dataset.id); touch(); b.closest('.att').remove(); },
     'att-del': (b) => { S.report.attendees = S.report.attendees.filter(a => a.id !== b.dataset.id); touch(); b.closest('.att').remove(); },
     'f-new': () => { const f = newFinding(); S.report.findings.push(f); S.fid = f.id; touch(); go('finding'); },
@@ -1987,11 +2213,11 @@ const DEFAULT_FOOTER = { src: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
     'f-down': (b) => moveFinding(b.dataset.id, 1),
     'f-open': (b) => { S.fid = b.dataset.id; go('finding'); },
     'f-back': () => {
-      const f = curFinding();
-      if (f && !f.text && !f.photos.length) { S.report.findings = S.report.findings.filter(x => x !== f); touch(); }
-      S.fid = null; go('report', 'findings');
+      const f = curFinding(); let i = S.report.findings.indexOf(f) + 1;
+      if (f && !f.text && !f.title && !f.photos.length && !f.docs.length) { i--; S.report.findings = S.report.findings.filter(x => x !== f); touch(); }
+      S.fid = null; toFindings(i);
     },
-    'f-del': (b) => armed(b, () => { S.report.findings = S.report.findings.filter(x => x.id !== S.fid); S.fid = null; touch(); go('report', 'findings'); toast('ההערה נמחקה'); }),
+    'f-del': (b) => armed(b, () => { const i = S.report.findings.indexOf(curFinding()); S.report.findings = S.report.findings.filter(x => x.id !== S.fid); S.fid = null; touch(); toFindings(i); toast('ההערה נמחקה'); }),
     'doc-add': () => $('#in-doc').click(),
     'doc-del': (b) => { const f = curFinding(); if (f) { f.docs = f.docs.filter(d => d.id !== b.dataset.id); touch(); updateDocs(); } },
     'cam': () => $('#in-cam').click(),
@@ -2006,21 +2232,23 @@ const DEFAULT_FOOTER = { src: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
     'send-mail': sendMail,
     'sk-cancel': () => skClose(),
     'sk-save': () => skSave(),
-    'sk-tool': (b) => { SK.tool = b.dataset.tool; SK.tpos = null; skRedraw(); skUI(); },
+    'sk-tool': (b) => { skCommit(); SK.tool = b.dataset.tool; SK.tpos = null; SK.sel = -1; SK.editIdx = -1; $('#sk-text').value = ''; skRedraw(); skUI(); },
     'sk-color': (b) => { SK.color = b.dataset.color; if (SK.sel >= 0 && SK.marks[SK.sel]) SK.marks[SK.sel].c = SK.color; skRedraw(); skUI(); },
     'sk-size': (b) => { SK.size = b.dataset.size; const m = SK.marks[SK.sel]; if (m && m.t === 'text') m.s = TS[SK.size]; skRedraw(); skUI(); },
-    'sk-del': () => { if (SK.sel >= 0) { SK.marks.splice(SK.sel, 1); SK.sel = -1; SK.editIdx = -1; $('#sk-text').value = ''; skRedraw(); skUI(); } },
+    'sk-del': () => { if (SK.sel >= 0) { skRemove(SK.sel); $('#sk-text').value = ''; } else { skCommit(); SK.tool = 'pick'; SK.tpos = null; SK.sel = -1; } skRedraw(); skUI(); },
     'rec': () => recToggle(),
-    'sk-undo': () => { SK.marks.pop(); SK.sel = -1; SK.editIdx = -1; skRedraw(); skUI(); },
-    'sk-clear': (b) => armed(b, () => { SK.marks = []; skRedraw(); skUI(); }),
+    'sk-uncrop': () => { SK.crop = null; skRedraw(); skUI(); },
+    'sk-undo': () => { const g = SK.gone.pop(); if (g) SK.marks.splice(g.i, 0, g.m); else SK.marks.pop(); SK.sel = -1; SK.editIdx = -1; skRedraw(); skUI(); },
+    'sk-clear': (b) => armed(b, () => { SK.marks = []; SK.gone = []; SK.sel = -1; SK.editIdx = -1; skRedraw(); skUI(); }),
     'sk-text-ok': () => skTextOk()
   };
   document.addEventListener('click', e => {
+    if (!e.target.closest('.att')) hidePeople();
     const b = e.target.closest('[data-act]'); if (!b) return;
     const fn = ACT[b.dataset.act]; if (fn) { e.preventDefault(); fn(b, e); }
   });
   document.addEventListener('keydown', e => {
-    if (e.key === 'Enter' && e.target.id === 'sk-text') { e.preventDefault(); skTextOk(); }
+    if (e.key === 'Escape') hidePeople();
   });
 
   /* ---------- init ---------- */
